@@ -1,0 +1,57 @@
+__TOC__
+
+=== 接入方式1👍 :Gradle  ===
+
+```
+allprojects {
+    repositories {
+        ...
+        maven { url "https://jitpack.io" }
+        }
+}
+```
+
+推荐(背景音乐支持耳机)：
+```
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-mix:+'
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:+'
+```
+
+另外一个:（这个是最初的实现方式，不支持耳机，带耳机后没有背景音乐）
+
+```
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-sim:+'
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:+'
+```
+
+
+
+=== 接入方式2 :通过插件接入(不推荐) ===
+[https://github.com/SheTieJun/Mp3Recorder-gradle-plugin Mp3Recoder-Plugin]
+```
+buildscript {
+
+    repositories {
+     ...
+        maven { url "https://jitpack.io" }
+    }
+    dependencies {
+        classpath 'com.github.SheTieJun:Mp3Recorder-gradle-plugin:1.0.0' // Add this line
+        
+    }
+}
+APP module 中
+
+plugins {
+    id 'me.shetj.plugin.recorderplugin'
+}
+
+可选项配置（可以不写有默认配置）
+recorder {
+    needUI = true  //是否集成UIKit 默认 false
+    needSim = true// 是否集成simRecorder 默认false
+    needMix = true // 是否集成mixRecorder 默认true
+    libVersion = "1.6.2"  //建议必写
+}
+```
+
