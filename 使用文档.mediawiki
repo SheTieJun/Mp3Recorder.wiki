@@ -1,0 +1,131 @@
+__TOC__
+
+==== 初始化 ==== 
+```kotlin
+         if (mRecorder == null) {
+             mRecorder = mixRecorder(
+                      context,
+                      mMaxTime = 3600 * 1000,
+                      isDebug = true,
+                      recordListener = this,
+                      permissionListener = this
+                  )
+        }
+```
+==== 1.录音控制（开始/暂停）====
+``` kotlin
+      when {
+            mRecorder?.state == RecordState.STOPPED -> {
+                if (EmptyUtils.isEmpty(file)) {
+                    val mRecordFile = SDCardUtils.getPath("record") + "/" + System.currentTimeMillis() + ".mp3"
+                    this.saveFile = mRecordFile
+                }else{
+                    this.saveFile = file
+                }
+                mRecorder?.setOutputFile(saveFile,isContinue)
+                mRecorder?.start()
+            }
+            mRecorder?.state == RecordState.PAUSED->{
+                mRecorder?.onResume()
+            }
+            mRecorder?.state == RecordState.RECORDING ->{
+                mRecorder?.onPause()
+            }
+        }  
+```
+
+==== 2. 暂停、重新开始录音 ====
+
+```kotlin
+ mRecorder?.pause() //暂停
+ mRecorder?.resume() //重新开始
+ mRecorder?.state     //获取当前录音的状态 3个状态，停止，录音中，暂停
+```
+
+==== 3. 背景音乐相关 ====
+
+```kotlin
+ mRecorder?.setBackgroundMusic(musicUrl)//设置背景音乐
+ mRecorder?.setBGMVolume(volume)//设置背景音乐大小0-1
+ mRecorder?.startPlayMusic() //开始播放背景音乐
+ mRecorder?.pauseMusic() //暂停背景音乐
+ mRecorder?.isPauseMusic()// 背景音乐是否暂停
+ mRecorder?.resumeMusic() //重新开始播放
+ mRecorder?.cleanBackgroundMusic() //移除背景应用相关
+ mRecorder?.setContextToPlugConfig(context) //设置次方法后，会使用耳机配置方式,只有 【MixRecorder】 有效
+ mRecorder?.setContextToVolumeConfig(context) //设置方法后，将会使用系统的播放的音量进行控制
+```
+
+> 如果使用耳机配置方式：如果没有连接耳机会只用外放的背景音乐，如果连接上了耳机，会使用写入合成背景音乐的方式
+
+> 如果没有使用耳机配置方式：会同时使用外放和写入背景音乐 2 种方法，可能会存在叠音，目前有细微优化，但是不保证兼容所有机型
+
+==== 5. 完成录音（停止录音）====
+
+```kotlin
+ mRecorder?.complete()  //完成录音，回调接口onSuccess()
+```
+
+==== 6.新增录音参数修改，必须在start()之前调用才有效 ====
+```
+    //初始Lame录音输出质量
+    mRecorder?.setMp3Quality(mp3Quality)
+    //设置比特率，关系声音的质量
+    mRecorder?.setMp3BitRate(mp3BitRate)
+    //设置采样率
+    mRecorder?.setSamplingRate(rate)
+    //设置音频声道数量，每次录音只能设置一次，如果有背景音乐建议配合背景音乐使用
+    mRecorder?. setAudioChannel(channel: Int = 1):Boolean
+    //设置音频来源，每次录音只能设置一次
+    mRecorder?.setAudioSource(audioSource: Int = MediaRecorder.AudioSource.MIC):Boolean
+```
+==== 7.中途直接结束.停止录音 ====
+```kotlin
+mixRecorder.reset() //会回调 onReset()
+```
+
+```kotlin
+mRecorder?.destroy()//结束录音，不会有任何回调
+```
+
+=== 其他 ===
+
+==== 录音声音大小 ====
+经过一些修改得到：
+* 说话时，55-70
+* 环境声音：20-50
+
+
+==== PCM与时间的计算 ====
+
+音频文件大小的计算公式为: 数据量Byte = 采样频率Hz×（采样位数/8）× 声道数 × 时间s
+
+反之：时间s = 数据量Byte / (采样频率Hz×（采样位数/8）× 声道数)
+
+
+
+====  使用案例 ====
+*[https://github.com/SheTieJun/Mp3Recorder/tree/master/app demo代码] 
+*[https://github.com/SheTieJun/Mp3Recorder/blob/master/app/src/main/java/me/shetj/mp3recorder/record/utils/MixRecordUtils.kt MixRecordUtils]
+*[https://github.com/SheTieJun/Mp3Recorder/blob/master/app/src/main/java/me/shetj/mp3recorder/record/utils/RecordUtils.kt RecordUtils]
+
+====  超级简单使用(自带UI)====
+```
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-ui:+'
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-mix:+'
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:+'
+```
+```
+ 初始化 activity中
+ 
+    private val recorderPopup: RecorderPopup by lazy {
+         RecorderPopup(this, needPlay = false, maxTime = (60 * 60 * 1000).toLong()) {
+            it.showToast()
+        }
+    }
+ 
+  使用
+    // activity 没有初始化成功前 不可以调用，否则会崩溃
+    recorderPopup.showPop()
+ 
+```
