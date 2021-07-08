@@ -1,5 +1,16 @@
 == 更新日志 ==
 
+==== 2021年7月8日==== 
+- 新增DSL语法创建
+```
+ RecorderBuilder {
+            mMaxTime = TIME
+            isDebug = true
+            recordListener = this@MixRecordUtils
+            permissionListener = this@MixRecordUtils
+}.build()
+```
+
 ==== 2021年6月17日V1.6.2==== 
 
 * 每次录音可以进行修改声音、和来源参数,只有结束后才可以更新
