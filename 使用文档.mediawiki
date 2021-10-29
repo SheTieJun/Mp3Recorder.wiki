@@ -26,7 +26,7 @@ data class Mp3RecorderOption(
 )
 
 ```
-
+创建Recorder
 ```kotlin
    mRecorder = recorder {
             mMaxTime = 5 * 60 * 1000
