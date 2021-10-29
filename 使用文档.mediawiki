@@ -37,7 +37,7 @@ data class Mp3RecorderOption(
             audioChannel = BaseRecorder.AudioChannel.STEREO
             recordListener = this@MixRecordUtils
             permissionListener = this@MixRecordUtils
-        }.buildMix(Utils.app)
+        }.buildMix(Utils.app) //buildSim()
 ```
 ==== 1.录音控制（开始/暂停）====
 ``` kotlin
