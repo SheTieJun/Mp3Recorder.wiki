@@ -13,16 +13,10 @@ allprojects {
 
 推荐(背景音乐支持耳机)：
 ```
-implementation 'com.github.SheTieJun.Mp3Recorder:recorder-mix:+'
-implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:+'
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-mix:1.7.0'
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:1.7.0'
 ```
-
-另外一个:（这个是最初的实现方式，不支持耳机，带耳机后没有背景音乐）
-
-```
-implementation 'com.github.SheTieJun.Mp3Recorder:recorder-sim:+'
-implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:+'
-```
+ 
 
 
 
@@ -51,7 +45,7 @@ recorder {
     needUI = true  //是否集成UIKit 默认 false
     needSim = true// 是否集成simRecorder 默认false
     needMix = true // 是否集成mixRecorder 默认true
-    libVersion = "1.6.2"  //建议必写
+    libVersion = "1.7.0"  //建议必写
 }
 ```
 
