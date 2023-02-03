@@ -167,4 +167,4 @@ setOutputFile(filePath，isContinue)
 
 ==== 2019年8月20日 ====
 
-* `Mp3Recorder`通过扬声器器录制，所有暂时只支持录制麦克风 
+* `Mp3Recorder`背景音乐是通过扬声器播放出来声音录制，所有暂时只支持录制麦克风 
