@@ -21,8 +21,8 @@ data class Mp3RecorderOption(
     var permissionListener: PermissionListener? = null,
     //回调
     var recordListener: RecordListener? = null,
-    //声音增强系数,不建议配置，可能会有噪音
-    var wax: Float = 1f
+    //录音 pcm 回调
+    var pcmListener: PCMListener?=null,
 )
 
 ```
@@ -114,6 +114,21 @@ mixRecorder.reset() //会回调 onReset()
 ```kotlin
 mRecorder?.destroy()//结束录音，不会有任何回调
 ```
+==== 8.pcm转MP3之前的处理 ====
+实现<code>PCMListener</code>
+```kotlin
+   override fun onBeforePCMToMp3(pcm: ShortArray): ShortArray {
+        val pcmdb = LameUtils.getPCMDB(pcm, pcm.size)
+        Log.d("LameUtils","修改PCM前DB:$pcmdb" )
+        val adjustVoice = BytesTransUtil.adjustVoice(pcm, 3)
+        val afterdb = LameUtils.getPCMDB(adjustVoice, adjustVoice.size)
+        Log.d("LameUtils","修改PCM后DB:$afterdb" )
+        return adjustVoice
+    }
+```
+```kotlin
+mRecorder.setPCMListener(pcmListener)
+```
 
 === 其他 ===
 
@@ -133,14 +148,13 @@ mRecorder?.destroy()//结束录音，不会有任何回调
 
 ====  使用案例 ====
 *[https://github.com/SheTieJun/Mp3Recorder/tree/master/app demo代码] 
-*[https://github.com/SheTieJun/Mp3Recorder/blob/master/app/src/main/java/me/shetj/mp3recorder/record/utils/MixRecordUtils.kt MixRecordUtils]
 *[https://github.com/SheTieJun/Mp3Recorder/blob/master/app/src/main/java/me/shetj/mp3recorder/record/utils/RecordUtils.kt RecordUtils]
 
 ====  超级简单使用(自带UI)====
 ```
-implementation 'com.github.SheTieJun.Mp3Recorder:recorder-ui:+'
-implementation 'com.github.SheTieJun.Mp3Recorder:recorder-mix:+'
-implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:+'
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-ui:tag'
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-mix:tag'
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:tag'
 ```
 ```
  初始化 activity中
