@@ -1,4 +1,19 @@
 == 更新日志 ==
+==== 2023年3月22日 v1.9.0 ==== 
+优化项目结构，新增PCMListener，用于处理PCM
+*✨ 新增 PCMListener.onBeforePCMToMp3
+*🎨 优化项目结构，抽取BaseEncodeThread
+*🔥 移除wax方法，可自行在PCMListener.onBeforePCMToMp3进行相关操作
+```
+   override fun onBeforePCMToMp3(pcm: ShortArray): ShortArray {
+        val pcmdb = LameUtils.getPCMDB(pcm, pcm.size)
+        Log.d("LameUtils","修改PCM前DB:$pcmdb" )
+        val adjustVoice = BytesTransUtil.adjustVoice(pcm, 3)
+        val afterdb = LameUtils.getPCMDB(adjustVoice, adjustVoice.size)
+        Log.d("LameUtils","修改PCM后DB:$afterdb" )
+        return adjustVoice
+    }
+```
 ==== 2023年2月3日 v1.7.4 ==== 
 * 增加可以设置默认开始计时的默认时间，用于继续录制功能，因为lame输出的MP3文件是可以直接在文件末尾继续录制
 * lame进行重新编译，支持内部错误的显示
