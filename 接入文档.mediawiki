@@ -10,6 +10,13 @@ allprojects {
         }
 }
 ```
+```
+implementation "com.github.SheTieJun.Mp3Recorder:recorder-core:$sdk_version"//必选
+implementation "com.github.SheTieJun.Mp3Recorder:recorder-sim:$sdk_version"//可选
+implementation "com.github.SheTieJun.Mp3Recorder:recorder-mix:$sdk_version"//可选
+implementation "com.github.SheTieJun.Mp3Recorder:recorder-st:$sdk_version" //可选，已初步测试（变音参数需要自己调试）
+```
+
 
 推荐(背景音乐支持耳机)：
 ```
@@ -17,6 +24,12 @@ implementation 'com.github.SheTieJun.Mp3Recorder:recorder-mix:1.7.0'
 implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:1.7.0'
 ```
  
+变音：
+```
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:版本号'
+implementation 'com.github.SheTieJun.Mp3Recorder:recorder-st:版本号'
+```
+
 
 
 
