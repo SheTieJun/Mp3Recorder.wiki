@@ -31,12 +31,12 @@ data class Mp3RecorderOption(
    mRecorder = recorder {
             mMaxTime = 5 * 60 * 1000
             isDebug = true
-            wax = 1f
             samplingRate = 44100
             audioSource = BaseRecorder.AudioSource.MIC
-            audioChannel = BaseRecorder.AudioChannel.STEREO
-            recordListener = this@MixRecordUtils
-            permissionListener = this@MixRecordUtils
+            audioChannel = 1 //(1单 或者2双)
+            recordListener = this@RecordUtils
+            permissionListener = this@RecordUtils
+            pcmListener = this@RecordUtils
         }.buildMix(Utils.app) //buildSim()
 ```
 ==== 1.录音控制（开始/暂停）====
