@@ -150,23 +150,3 @@ mRecorder.setPCMListener(pcmListener)
 *[https://github.com/SheTieJun/Mp3Recorder/tree/master/app demo代码] 
 *[https://github.com/SheTieJun/Mp3Recorder/blob/master/app/src/main/java/me/shetj/mp3recorder/record/utils/RecordUtils.kt RecordUtils]
 
-====  超级简单使用(自带UI)====
-```
-implementation 'com.github.SheTieJun.Mp3Recorder:recorder-ui:tag'
-implementation 'com.github.SheTieJun.Mp3Recorder:recorder-mix:tag'
-implementation 'com.github.SheTieJun.Mp3Recorder:recorder-core:tag'
-```
-```
- 初始化 activity中
- 
-    private val recorderPopup: RecorderPopup by lazy {
-         RecorderPopup(this, needPlay = false, maxTime = (60 * 60 * 1000).toLong()) {
-            it.showToast()
-        }
-    }
- 
-  使用
-    // activity 没有初始化成功前 不可以调用，否则会崩溃
-    recorderPopup.showPop()
- 
-```
