@@ -1,22 +1,28 @@
 == 更新日志 ==
 
 
-==== 2024年12月X日 v1.9.2(未发布) ==== 
-- 新增方法：`fun muteRecord(mute: Boolean) `：静音录制（默认false），录制进行，但是录制的声音是静音的，使用场景是用于和其他音视频进行拼接
-  原因是：有业务需求，需要和其他音视频进行合并操作，为了防止部分场景的重音问题，进行禁言，但是又需要总音频时长不变
-- 🐎 优化时间计算，以前的算法存在：录制时间越长误差越大
+=== 2024年12月18日 v1.9.2  ===
+'''主要是2个更新'''：
 
+* ✨ 1.新增方法：<code>fun muteRecord(mute: Boolean)</code>：静音录制（默认false），开启时录制的声音是静音的，'''使用场景是用于和其他音视频进行拼接'''
+<pre>
+有业务需求，需要和其他音视频进行合并操作，为了防止部分场景的重音问题，进行禁言，但是又需要总音频时长不变，把录音部分合并在特定的位置
+同时这个方法可以解决部分手机开头的爆音问题
+</pre>
+* 🐎 2.优化时间计算，以前的算法存在：录制时间越长误差越大
+* 🔨 3.<code>enableAudioEffect</code> 修改成默认true，不能因为外接，就不开启
 
+--------------------
 ==== 2024年9月29日 v1.9.1 ==== 
-新增`enableAudioEffect`参数，`enableAudioEffect(enable: Boolean)`，用于启动系统自带[如果手机支持]的AEC（声学回声消除器）、NC（噪声抑制器）、AGC（自动增益-一般没有）。
-  原因是：收到反馈因为部分手机外接麦克风时，如果是MIC，会没有声音
+新增<code>enableAudioEffect</code>参数，<code>enableAudioEffect(enable: Boolean)</code>，用于启动系统自带[如果手机支持]的AEC（声学回声消除器）、NC（噪声抑制器）、AGC（自动增益-一般没有）。
+  原因是：收到反馈因为部分手机外接麦克风时，如果是MIC，会没有声音,所以默认false
 
 ==== 2023年3月22日 v1.9.0 ==== 
 优化项目结构，新增PCMListener，用于处理PCM
 *✨ 新增 PCMListener.onBeforePCMToMp3
 *🎨 优化项目结构，抽取BaseEncodeThread
 *🔥 移除wax方法，可自行在PCMListener.onBeforePCMToMp3进行相关操作
-```
+<pre>
    override fun onBeforePCMToMp3(pcm: ShortArray): ShortArray {
         val pcmdb = LameUtils.getPCMDB(pcm, pcm.size)
         Log.d("LameUtils","修改PCM前DB:$pcmdb" )
@@ -25,7 +31,7 @@
         Log.d("LameUtils","修改PCM后DB:$afterdb" )
         return adjustVoice
     }
-```
+</pre>
 
 ==== 2023年3月14日 v1.8.0 ==== 
 * 优化打包，修复kotlin无法查看源码的问题   /* compiled code */ 
