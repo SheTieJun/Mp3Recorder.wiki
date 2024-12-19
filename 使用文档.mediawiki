@@ -32,7 +32,7 @@ data class Mp3RecorderOption(
             mMaxTime = 5 * 60 * 1000
             isDebug = true
             samplingRate = 44100
-            audioSource = BaseRecorder.AudioSource.MIC
+            audioSource =  AudioSource.MIC
             audioChannel = 1 //(1单 或者2双)
             recordListener = this@RecordUtils
             permissionListener = this@RecordUtils
