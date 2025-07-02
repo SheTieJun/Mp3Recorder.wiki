@@ -1,9 +1,8 @@
 Welcome to the Mp3Recorder wiki!
 
-# 最新版本：v1.9.2
-主要是2个功能更新优化：
-- ✨ 1.新增方法：fun muteRecord(mute: Boolean)：静音录制（默认false），开启时，录制的声音是静音的
-- 🐎 2.优化时间计算，以前的算法存在：录制时间越长误差越大
+# 最新版本：v1.9.3（[代验证发布](https://github.com/SheTieJun/Mp3Recorder/tree/feat_16KB)）
+主要是功能更新优化：
+- ✨ 1.支持16KB
 
 
 
