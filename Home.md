@@ -1,6 +1,6 @@
 Welcome to the Mp3Recorder wiki!
 
-# 最新版本：v1.9.3（[代验证发布](https://github.com/SheTieJun/Mp3Recorder/tree/feat_16KB)）
+# 最新版本：v1.9.3
 主要是功能更新优化：
 - ✨ 1.支持16KB
 
