@@ -1,8 +1,8 @@
 Welcome to the Mp3Recorder wiki!
 
-# 最新版本：v1.9.3
+# 最新版本：v[1.10.0](https://github.com/SheTieJun/Mp3Recorder/releases/tag/1.10.0)
 主要是功能更新优化：
-- ✨ 1.支持16KB
+- ✨ 1.更新全架构的原生mp3lame库文件,重构LameUtils为实例化类，解决多实例编码的线程安全问题
 
 
 
